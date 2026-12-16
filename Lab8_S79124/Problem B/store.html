@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechZone Gadget Store</title>
+  <!-- Google Fonts: Poppins for headings, Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Bootstrap 5 CSS CDN (loaded BEFORE theme.css) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Custom Theme CSS -->
+  <link rel="stylesheet" href="css/theme.css">
+</head>
+<body id="home">
+<!--
+    PART 1: LIST OF IDENTIFIED AND FIXED ERRORS
+    Error 1 (store.html, Line 4): Missing the viewport meta tag, so the page does not scale properly on mobile phones.
+    Error 2 (store.html, Line 6): Typo in rel="stylesheets" - changed to rel="stylesheet".
+    Error 3 (store.html, Lines 6–8): theme.css was linked before Bootstrap CSS instead of after, so Bootstrap overwrote the custom styles.
+    Error 4 (store.html, Line 8): Typo in the Bootstrap CDN link (bootstrap.min.cs) - fixed to bootstrap.min.css.
+    Error 5 (store.html, Line 9): Loaded bootstrap.min.js in the <head> without the bundle - moved bootstrap.bundle.min.js to the bottom before </body>.
+    Error 6 (store.html, Line 12): Forgot navbar-expand-lg on the <nav> tag, so the menu stayed collapsed on desktop screens.
+    Error 7 (store.html, Lines 14–15): Used old Bootstrap 4 attributes (data-toggle and data-target) - updated to data-bs-toggle and data-bs-target.
+    Error 8 (store.html, Line 26): Put .row directly without a .container wrapper, which caused horizontal scrolling.
+    Error 9 (store.html, Line 27): Used col-md-13, which doesn't exist since Bootstrap only has 12 columns - changed to col-lg-7 and col-lg-5.
+    Error 10 (store.html, Line 30): The hero image was missing .img-fluid and an alt attribute, causing it to overflow the screen.
+    Error 11 (store.html, Lines 41, 50, 59): Used a made-up class btn-primary-btn - replaced with btn btn-accent.
+    Error 12 (store.html, Line 68): Typo in form-controls - fixed to form-control.
+    Error 13 (css/theme.css, Line 1): Missing colon in root - changed to :root.
+    Error 14 (css/theme.css, Line 2): Forgot the semicolon at the end of the primary colour variable.
+    Error 15 (css/theme.css, Line 7): Used British spelling text-align: centre - changed to text-align: center.
+    Error 16 (css/theme.css, Line 10): Missing semicolon after margin-bottom: 20px.
+    Error 17 (css/theme.css, Line 13): Typo in .card:hovered - fixed to .card:hover.
+  -->
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#home">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+          <line x1="8" y1="21" x2="16" y2="21"></line>
+          <line x1="12" y1="17" x2="12" y2="21"></line>
+          <polyline points="13 7 10 11 14 11 11 15"></polyline>
+        </svg>
+        <span>TechZone</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+            <button type="button" class="btn btn-accent fw-semibold position-relative" data-bs-toggle="modal" data-bs-target="#cartModal">
+              Cart
+              <span id="cartCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-white text-dark border">
+                0
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero-header text-white py-5">
+    <div class="container py-4">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h1 class="display-4 fw-bold mb-3">Welcome to TechZone</h1>
+          <p class="lead mb-4">Gadgets for students, at student prices. Free campus delivery for orders above RM 100.</p>
+          <a href="#products" class="btn btn-accent btn-lg fw-semibold">Shop Now</a>
+        </div>
+        <div class="col-lg-5 text-center">
+          <div class="hero-illustration-box p-4 rounded-4 shadow">
+            <svg class="img-fluid" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TechZone student laptop graphic">
+              <rect x="65" y="35" width="210" height="135" rx="10" fill="#6D28D9"/>
+              <rect x="82" y="50" width="176" height="105" rx="4" fill="#C4B5FD"/>
+              <rect x="45" y="175" width="250" height="12" rx="6" fill="#FFFFFF"/>
+              <circle cx="295" cy="48" r="22" fill="#FBBF24"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Products Section -->
+    <section class="py-5" id="products">
+      <div class="container">
+        <h2 class="fw-bold">Our Products</h2>
+        <div class="accent-underline mb-3"></div>
+        <p class="text-muted mb-4">Prices include the student discount.</p>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+          <!-- Product 1 -->
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <div class="product-img prod-grad-1 rounded-top"></div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold">Wireless Mouse</h3>
+                <p class="card-text text-muted">Silent clicks, 18-month battery.</p>
+                <p class="fw-bold text-brand mb-3">RM 39.00</p>
+                <button type="button" class="btn btn-accent fw-semibold mt-auto add-to-cart-btn" data-name="Wireless Mouse" data-price="39">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 2 -->
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <div class="product-img prod-grad-2 rounded-top"></div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold">USB-C Hub</h3>
+                <p class="card-text text-muted">7 ports, HDMI and card reader.</p>
+                <p class="fw-bold text-brand mb-3">RM 89.00</p>
+                <button type="button" class="btn btn-accent fw-semibold mt-auto add-to-cart-btn" data-name="USB-C Hub" data-price="89">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Product 3 -->
+          <div class="col">
+            <div class="card h-100 shadow-sm">
+              <div class="product-img prod-grad-3 rounded-top"></div>
+              <div class="card-body d-flex flex-column">
+                <h3 class="h5 card-title fw-bold">Laptop Stand</h3>
+                <p class="card-text text-muted">Aluminium, folds flat, 6 heights.</p>
+                <p class="fw-bold text-brand mb-3">RM 59.00</p>
+                <button type="button" class="btn btn-accent fw-semibold mt-auto add-to-cart-btn" data-name="Laptop Stand" data-price="59">
+                  Add to Cart
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5 bg-light" id="contact">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-md-7">
+            <h2 class="fw-bold text-center">Contact Us</h2>
+            <div class="accent-underline mx-auto mb-4"></div>
+
+            <div id="contactSuccess" class="alert alert-success d-none" role="alert">
+              Message sent! Our student support team will reply soon.
+            </div>
+
+            <form id="contactForm" class="needs-validation" novalidate>
+              <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" required>
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="3" required></textarea>
+                <div class="invalid-feedback">Please enter your message.</div>
+              </div>
+              <button type="submit" class="btn btn-primary px-4">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-4 text-white">
+    <div class="container text-center">
+      <p class="fw-semibold mb-1">TechZone Gadget Store — Student Tech Hub</p>
+      <p class="small mb-0 opacity-75">&copy; 2026 TechZone Gadget Store. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Modal -->
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="h5 modal-title fw-bold" id="cartModalLabel">Your Shopping Cart</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul id="cartItemsList" class="list-group mb-3">
+            <li class="list-group-item text-muted text-center">Your cart is currently empty.</li>
+          </ul>
+          <div class="d-flex justify-content-between align-items-center fw-bold fs-5">
+            <span>Total:</span>
+            <span class="text-brand">RM <span id="cartTotal">0.00</span></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" id="clearCartBtn">Clear Cart</button>
+          <button type="button" class="btn btn-accent fw-semibold" data-bs-dismiss="modal">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="cartToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="cartToastMessage">
+          Item added to cart!
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Bundle JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom Store JS -->
+  <script src="js/store.js"></script>
+</body>
+</html>
